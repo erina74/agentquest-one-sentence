@@ -35,6 +35,10 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
     os.chmod(OUTPUT_PATH, 0o644)
+    # Round-trip verification: what was written must read back exactly.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        written = f.read().rstrip("\n")
+    assert written == text, "round-trip mismatch: file content differs from entry"
 
 
 if __name__ == "__main__":

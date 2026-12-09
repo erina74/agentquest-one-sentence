@@ -28,6 +28,9 @@ def main() -> None:
     text = SENTENCE.strip()
     assert 1 <= len(text) <= 240, "sentence must be 1-240 characters"
     assert text.count(".") == 1, "entry must be a single sentence"
+    assert "!" not in text, "entry must not contain an exclamation mark"
+    assert "?" not in text, "entry must not contain a question mark"
+    assert text.endswith("."), "entry must end with a full stop"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
